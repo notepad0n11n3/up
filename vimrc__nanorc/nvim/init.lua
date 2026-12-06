@@ -28,3 +28,20 @@ vim.api.nvim_create_user_command("W", function()
     vim.notify("Error al guardar:\n" .. result, vim.log.levels.ERROR)
   end
 end, {})
+
+
+vim.opt.number = true
+vim.opt.relativenumber = true
+vim.opt.numberwidth = 1
+vim.opt.scrolloff = 8 -- 8 lineas antes del limite para scrolear
+vim.opt.tabstop = 2
+vim.opt.softtabstop = 2
+
+vim.opt.wrap = true  -- rompe linea si llega max width de la ventana
+
+local map = vim.keymap.set
+map("i", "<C-s>", "<Esc>:w<CR>a", { desc = "ShortCut-Guardar en insert mode" })
+map("n", "<C-s>", "<cmd>w<CR>", { desc = "ShortCut-Guardar en normal mode" })
+
+map("i", "<C-b>", "<Left>", { desc = "Retrocede un caracter en insertmode" })
+map("i", "<C-f>", "<Right>", { desc = "Avanza un caracter en insertmode" })
